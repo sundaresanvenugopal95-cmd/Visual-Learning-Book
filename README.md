@@ -166,9 +166,17 @@ For a release build, create a signing key and configure `signingConfigs` in `and
 - Images are stored through the Capacitor Filesystem plugin under the app's private data directory, not in the WebView database.
 - The status bar follows the warm paper theme; the WebView respects safe areas for notches and gesture bars.
 
+### Download the APK
+
+The latest debug APK is attached to the GitHub release:
+
+**https://github.com/sundaresanvenugopal95-cmd/Visual-Learning-Book/releases/download/v1.0.0/app-debug.apk**
+
+Download it on the phone, allow installation from unknown sources, and open it. The APK starts with an empty library; export a backup ZIP from the web version and use **Backup → Import** to move books across.
+
 ### Build the APK without a local Android SDK
 
-`.github/workflows/android-apk.yml` builds a debug APK on GitHub's runners. Open **Actions → Build Android APK → Run workflow** on `main`, wait for the run, then download the `visual-learning-book-debug-apk` artifact. It contains `app-debug.apk`, which can be installed on an Android device (enable installation from unknown sources).
+`.github/workflows/android-apk.yml` builds a debug APK on GitHub's runners. Open **Actions → Build Android APK → Run workflow** on `main`, wait for the run, then download the `visual-learning-book-debug-apk` artifact. It contains `app-debug.apk`.
 
 The workflow can also be triggered by pushing a tag that starts with `v` (for example `git tag v1.0.0 && git push origin v1.0.0`).
 
