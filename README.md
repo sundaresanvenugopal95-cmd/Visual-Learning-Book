@@ -127,6 +127,7 @@ The native project lives in `android/`. Capacitor configuration is in `capacitor
 
 Requirements for building:
 
+- Node.js 24 or newer (the Capacitor 9 CLI requires it);
 - Java 21 (or a JDK supported by the installed Android Gradle Plugin);
 - Android Studio with the Android SDK and platform/build tools;
 - `ANDROID_HOME` / `ANDROID_SDK_ROOT` set, or the SDK installed through Android Studio.
