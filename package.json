@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "icons": "node scripts/generate-icons.mjs",
     "android:assets": "node scripts/generate-android-assets.mjs",
-    "android:sync": "npm run build && npx cap sync android",
+    "android:seed": "node scripts/prepare-android-seed.mjs",
+    "android:sync": "npm run build && npm run android:seed && npx cap sync android",
     "android:open": "npx cap open android",
     "android:apk": "cd android && ./gradlew assembleDebug"
   },

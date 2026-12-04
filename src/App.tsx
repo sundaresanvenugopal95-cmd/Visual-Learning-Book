@@ -2,6 +2,7 @@ import { RouterProvider } from 'react-router-dom'
 import { ConfirmProvider } from '@/context/ConfirmContext'
 import { ToastProvider } from '@/context/ToastContext'
 import { ErrorBoundary } from '@/components/ui/ErrorBoundary'
+import { SeedGate } from '@/components/SeedGate'
 import { router } from '@/router'
 
 export default function App() {
@@ -9,7 +10,9 @@ export default function App() {
     <ErrorBoundary>
       <ToastProvider>
         <ConfirmProvider>
-          <RouterProvider router={router} />
+          <SeedGate>
+            <RouterProvider router={router} />
+          </SeedGate>
         </ConfirmProvider>
       </ToastProvider>
     </ErrorBoundary>

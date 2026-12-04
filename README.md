@@ -92,7 +92,17 @@ The website and the Android APK are separate apps with separate storage. Install
 
 After import, the books and images are stored in the app's private Android storage and remain available across launches and app updates. Uninstalling the app clears them, so keep a ZIP backup.
 
-To ship books **preloaded inside the APK**, the images and a seed backup have to be bundled into the build and imported on first launch. That is a separate packaging step and increases the APK size by the image payload; it is not enabled by default.
+### Preloaded books in the APK
+
+The APK release also ships with a copy of the current library, so a fresh install opens with the books already on the shelf. This uses a seed archive at `seed/library.zip`:
+
+- It is a normal backup ZIP produced by **Backup → Export all**.
+- `npm run android:seed` copies it to `dist/seed/library.zip` for the Capacitor build only; the public web build does not include it.
+- On first launch, the app imports the archive only when its library is empty, then records a local flag so it never imports twice.
+- Existing books are never replaced. If the app already has books, the seed is skipped.
+- Updating the seed only affects fresh installs; an installed app keeps its own library.
+
+Because the seed is committed to this public repository, its images are publicly downloadable from GitHub. Replacing `seed/library.zip` with a new export ships a different preloaded library in the next APK build.
 
 ## Backup format
 
@@ -139,7 +149,7 @@ npm run android:sync
 npm run android:open
 ```
 
-`android:sync` builds the web app and copies `dist/` into `android/app/src/main/assets/public`, then updates native plugin wiring. In Android Studio choose a connected device or emulator and press Run.
+`android:sync` builds the web app, copies `seed/library.zip` into the build when present, copies `dist/` into `android/app/src/main/assets/public`, then updates native plugin wiring. In Android Studio choose a connected device or emulator and press Run.
 
 ### Build a debug APK from the command line
 
@@ -170,9 +180,9 @@ For a release build, create a signing key and configure `signingConfigs` in `and
 
 The latest debug APK is attached to the GitHub release:
 
-**https://github.com/sundaresanvenugopal95-cmd/Visual-Learning-Book/releases/download/v1.0.0/app-debug.apk**
+**https://github.com/sundaresanvenugopal95-cmd/Visual-Learning-Book/releases/latest/download/app-debug.apk**
 
-Download it on the phone, allow installation from unknown sources, and open it. The APK starts with an empty library; export a backup ZIP from the web version and use **Backup → Import** to move books across.
+Download it on the phone, allow installation from unknown sources, and open it. The APK opens with the preloaded books already imported. Use **Backup → Import** to add a newer backup later; imports always create copies and never modify the existing shelf.
 
 ### Build the APK without a local Android SDK
 
