@@ -606,6 +606,7 @@ export function UploadPage() {
           setDayToEdit(null)
         }}
         bookId={book.id}
+        days={document.days}
         day={dayToEdit}
         onSaved={(day) => setSelectedDayId(day.id)}
       />

@@ -486,6 +486,7 @@ export function BookDetailPage() {
         open={dayModalOpen}
         onClose={() => setDayModalOpen(false)}
         bookId={book.id}
+        days={document.days}
         day={editingDay}
       />
 

@@ -7,7 +7,7 @@ Everything runs on the device. There is no backend, account, cloud database, pai
 ## What it does
 
 - **A private library** — create, edit and delete books, with covers, accents, descriptions and live stats.
-- **Learning days as chapters** — add unlimited days, reorder chapters, and reorder or replace page images.
+- **Learning days as chapters** — add unlimited days, reorder chapters, and reorder or replace page images. Skip a day and come back later: choosing a position (or simply a lower day number) slots it back into the right place.
 - **Drag-and-drop uploads** — PNG, JPG and WebP, with previews, size validation per-file progress, and inline editing of the destination learning day.
 - **Automatic pagination and contents** — every book gets a generated Contents page directly after the cover. Topics are numbered Content 1, Content 2, and so on, with the pages each topic spans. Page numbers, chapters and the sidebar table of contents are derived from the ordered images.
 - **A real reader** — page-curl animation, covers, shadows, single- and double-page modes, swipe and keyboard navigation, fullscreen, zoom, search, bookmarks and per-book progress.
@@ -67,6 +67,8 @@ On a book's detail page, open a chapter to:
 - replace an image (the new file becomes that page);
 - delete an image (its bookmark is removed too);
 - reorder chapters.
+
+Use **Edit** on a learning day to change its day number, title or notes. The **Position in book** dropdown places that day anywhere in the sequence — for example, add Day 8 after finishing Day 13 and put it back after Day 7. When adding a day, the suggested position follows its day number automatically, so missing days do not appear at the end by accident.
 
 Page numbers across the whole book are recalculated automatically after every change.
 
